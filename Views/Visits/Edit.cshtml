@@ -1,0 +1,58 @@
+﻿@model InternetClub.MVC.ViewModels.VisitFormViewModel
+@{
+    var isRu = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";
+    ViewData["Title"] = isRu ? "Редактирование посещения" : "Edit visit";
+}
+
+<h1>@(isRu ? "Редактирование посещения" : "Edit visit")</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" asp-route-id="@Model.Visit.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Visit.Id" />
+
+            <div class="mb-3">
+                <label asp-for="Visit.ClientId" class="form-label"></label>
+                <select asp-for="Visit.ClientId" asp-items="Model.Options.Clients" class="form-select"></select>
+                <span asp-validation-for="Visit.ClientId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Visit.ServiceId" class="form-label"></label>
+                <select asp-for="Visit.ServiceId" asp-items="Model.Options.Services" class="form-select"></select>
+                <span asp-validation-for="Visit.ServiceId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Visit.StuffId" class="form-label"></label>
+                <select asp-for="Visit.StuffId" asp-items="Model.Options.Stuff" class="form-select"></select>
+                <span asp-validation-for="Visit.StuffId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Visit.StartDateTime" class="form-label"></label>
+                <input asp-for="Visit.StartDateTime" class="form-control" type="time" />
+                <span asp-validation-for="Visit.StartDateTime" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Visit.Duration" class="form-label"></label>
+                <input asp-for="Visit.Duration" class="form-control" />
+                <span asp-validation-for="Visit.Duration" class="text-danger"></span>
+            </div>
+
+            <div class="alert alert-info">
+                @(isRu ? "Итоговая сумма будет пересчитана автоматически." : "Total price will be recalculated automatically.")
+            </div>
+
+            <button type="submit" class="btn btn-primary">@(isRu ? "Сохранить" : "Save")</button>
+            <a asp-action="Index" class="btn btn-secondary">@(isRu ? "Назад" : "Back")</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

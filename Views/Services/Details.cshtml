@@ -1,0 +1,21 @@
+﻿@model Service
+@{
+    var isRu = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";
+    ViewData["Title"] = isRu ? "Детали услуги" : "Service details";
+}
+
+<h1>@(isRu ? "Детали услуги" : "Service details")</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">@(isRu ? "Название" : "Title")</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+
+    <dt class="col-sm-3">@(isRu ? "Цена за минуту" : "Price per minute")</dt>
+    <dd class="col-sm-9">@Model.PriceMinutes</dd>
+</dl>
+
+<div class="mb-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">@(isRu ? "Редактировать" : "Edit")</a>
+    <a asp-action="Index" class="btn btn-secondary">@(isRu ? "Назад" : "Back")</a>
+</div>
+

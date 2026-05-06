@@ -1,0 +1,25 @@
+﻿@model Client
+@{
+    var isRu = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";
+    ViewData["Title"] = isRu ? "Удаление клиента" : "Delete client";
+}
+
+<h1>@(isRu ? "Удаление клиента" : "Delete client")</h1>
+
+<div class="alert alert-warning">
+    @(isRu ? "Вы уверены, что хотите удалить этого клиента?" : "Are you sure you want to delete this client?")
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">@(isRu ? "Фамилия" : "Last name")</dt>
+    <dd class="col-sm-9">@Model.LastName</dd>
+    <dt class="col-sm-3">@(isRu ? "Имя" : "First name")</dt>
+    <dd class="col-sm-9">@Model.FirstName</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">@(isRu ? "Удалить" : "Delete")</button>
+    <a asp-action="Index" class="btn btn-secondary">@(isRu ? "Отмена" : "Cancel")</a>
+</form>
+

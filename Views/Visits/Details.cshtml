@@ -1,0 +1,33 @@
+﻿@model Visit
+@{
+    var isRu = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";
+    ViewData["Title"] = isRu ? "Детали посещения" : "Visit details";
+}
+
+<h1>@(isRu ? "Детали посещения" : "Visit details")</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">@(isRu ? "Клиент" : "Client")</dt>
+    <dd class="col-sm-9">@($"{Model.Client?.LastName} {Model.Client?.FirstName}")</dd>
+
+    <dt class="col-sm-3">@(isRu ? "Услуга" : "Service")</dt>
+    <dd class="col-sm-9">@Model.Service?.Title</dd>
+
+    <dt class="col-sm-3">@(isRu ? "Сотрудник" : "Staff")</dt>
+    <dd class="col-sm-9">@Model.Stuff?.FullName</dd>
+
+    <dt class="col-sm-3">@(isRu ? "Время начала" : "Start time")</dt>
+    <dd class="col-sm-9">@Model.StartDateTime</dd>
+
+    <dt class="col-sm-3">@(isRu ? "Длительность" : "Duration")</dt>
+    <dd class="col-sm-9">@Model.Duration</dd>
+
+    <dt class="col-sm-3">@(isRu ? "Итоговая сумма" : "Total price")</dt>
+    <dd class="col-sm-9">@Model.TotalPrice</dd>
+</dl>
+
+<div class="mb-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">@(isRu ? "Редактировать" : "Edit")</a>
+    <a asp-action="Index" class="btn btn-secondary">@(isRu ? "Назад" : "Back")</a>
+</div>
+
